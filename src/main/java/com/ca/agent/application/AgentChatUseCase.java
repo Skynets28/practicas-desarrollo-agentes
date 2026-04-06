@@ -13,8 +13,8 @@ public class AgentChatUseCase {
         this.agentModelClient = agentModelClient;
     }
 
-    public String execute(String userMessage){
-        AgentModelRequest request = new AgentModelRequest(userMessage);
+    public String execute(String userMessage, String modelProfile){
+        AgentModelRequest request = new AgentModelRequest(userMessage, modelProfile);
         AgentModelResponse response = agentModelClient.generate(request);
 
         return response.content();

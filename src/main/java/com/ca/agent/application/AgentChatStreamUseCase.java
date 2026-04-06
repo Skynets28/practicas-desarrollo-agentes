@@ -13,8 +13,8 @@ public class AgentChatStreamUseCase {
         this.streamingAgentModelClient = streamingAgentModelClient;
     }
 
-    public Flux<String> execute(String userMessage){
-        AgentModelRequest request = new AgentModelRequest(userMessage);
+    public Flux<String> execute(String userMessage, String modelProfile){
+        AgentModelRequest request = new AgentModelRequest(userMessage, modelProfile);
         return streamingAgentModelClient.stream(request);
     }
 }

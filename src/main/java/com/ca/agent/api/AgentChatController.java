@@ -26,12 +26,12 @@ public class AgentChatController {
 
     @PostMapping("/chat")
     public ChatResponse ask (@RequestBody @Valid ChatRequest userMessage){
-        String content = agentChatUseCase.execute(userMessage.message());
+        String content = agentChatUseCase.execute(userMessage.message(), userMessage.modelProfile());
         return new ChatResponse(content);
     }
 
     @PostMapping(value = "/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> askStream (@RequestBody @Valid ChatRequest userMessage){
-        return agentChatStreamUseCase.execute(userMessage.message());
+        return agentChatStreamUseCase.execute(userMessage.message(), userMessage.modelProfile());
     }
 }
